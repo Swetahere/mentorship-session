@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathFinder Pro | Complete Career Mentorship, Blueprint & Quiz Portal</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --secondary: #0f172a;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-success { background: var(--emerald); color: #fff; }
+    .btn-success:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--secondary); border: 2px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #a5b4fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      max-width: 820px;
+      margin: 0 auto 12px;
+      line-height: 1.2;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .section-step {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .highlight-select {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    /* Quick Pills for Age & Stream */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill-btn {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Report Header Banner */
+    .report-banner {
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .meta-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .meta-val { font-size: 0.98rem; font-weight: 800; color: var(--secondary); margin-top: 2px; }
+
+    /* Prediction Box */
+    .prediction-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .prediction-card h3 { font-size: 1.25rem; margin-bottom: 10px; color: #38bdf8; }
+    .prediction-card p { font-size: 0.94rem; color: #e2e8f0; margin-bottom: 18px; }
+    .pred-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .pred-metric-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 14px;
+      border-radius: 10px;
+    }
+    .pred-metric-item span { display: block; font-size: 0.72rem; text-transform: uppercase; color: #a5b4fc; font-weight: 700; }
+    .pred-metric-item strong { display: block; font-size: 0.95rem; color: #fff; margin-top: 4px; }
+
+    /* Explanation Box */
+    .explain-box {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-bottom: 26px;
+    }
+    .explain-box h4 { color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 8px; }
+    .explain-box p { font-size: 0.92rem; color: var(--text); margin-bottom: 8px; }
+
+    /* 4-Phase Roadmap */
+    .phase-list { display: flex; flex-direction: column; gap: 18px; }
+    .phase-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: #fff;
+    }
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .phase-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+    .phase-time {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .phase-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .phase-col {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .phase-col.deliverable {
+      background: var(--emerald-light);
+      border-color: #a7f3d0;
+    }
+    .phase-col-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Quiz Styling */
+    .quiz-q-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .quiz-q-title { font-weight: 800; font-size: 1rem; margin-bottom: 12px; color: var(--secondary); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .quiz-opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .quiz-opt-label:hover { border-color: var(--primary); }
+    .quiz-exp {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .exp-correct { background: var(--emerald-light); color: #065f46; border: 1px solid #6ee7b7; display: block; }
+    .exp-wrong { background: var(--rose-light); color: #9f1239; border: 1px solid #fda4af; display: block; }
+
+    .score-banner {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Print / Save as PDF rules */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 10px 0; }
+      .prediction-card, .report-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar no-print">
+    <div class="brand">
+      <span class="brand-badge">P</span>
+      <span>PathFinder Pro <small style="font-size:0.75rem; color:var(--primary); font-weight:700;">v3.0 All-in-One</small></span>
+    </div>
+    <div class="nav-actions">
+      <a href="#setup-section" class="btn btn-outline">1. Fill Choices</a>
+      <a href="#report-section" class="btn btn-outline">2. View Report</a>
+      <a href="#quiz-section" class="btn btn-outline">3. Take Quiz</a>
+      <button type="button" onclick="saveReportAsPDF()" class="btn btn-success">Save Report PDF</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero no-print">
+    <span class="hero-tag">Works 100% Offline & Online • Instant Report Generator</span>
+    <h1>Career Mentorship, Future Prediction & Roadmap Portal</h1>
+    <p>Select your exact Age Bracket (1–5) and Career Stream (1–10) from the options below to generate your personalized career report, explained roadmap, and readiness quiz.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- STEP 1 & 2: USER INPUTS, AGE BRACKET OPTIONS & STREAM OPTIONS -->
+    <section id="setup-section" class="card no-print">
+      <span class="section-step">Step 1 • Configure Your Profile & Demands</span>
+      <h2 class="section-title">Select Your Age Bracket, Stream & Career Demands</h2>
+      <p class="section-desc">Use the dropdown options (or quick-select buttons) below. Your report updates automatically whenever you change an option or click "Generate My Career Report".</p>
+
+      <form id="mentorForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-grid">
+
+          <!-- 1. AGE BRACKET DROPDOWN OPTIONS -->
+          <div class="form-group">
+            <label for="ageBracketSelect">1. Select Age Bracket (Options 1 – 5):</label>
+            <select id="ageBracketSelect" class="form-control highlight-select" onchange="updateReport()">
+              <option value="15_17">1. 15 - 17 years (School & Early Exploration)</option>
+              <option value="18_25" selected>2. 18 - 25 years (College, Freshers & Early Career)</option>
+              <option value="26_40">3. 26 - 40 years (Working Professionals & Pivoters)</option>
+              <option value="41_50">4. 41 - 50 years (Senior Leaders & Reinventors)</option>
+              <option value="50_plus">5. 50 above (Executive Advisory, Legacy & Encore)</option>
+            </select>
+            <div class="quick-pills" id="ageQuickPills"></div>
+          </div>
+
+          <!-- 2. STREAM SECTION DROPDOWN OPTIONS -->
+          <div class="form-group">
+            <label for="streamSelect">2. Select Career Stream (Options 1 – 10):</label>
+            <select id="streamSelect" class="form-control highlight-select" onchange="updateReport()">
+              <option value="ai_ml" selected>1. AI ML tech</option>
+              <option value="data_analyst">2. Data analyst</option>
+              <option value="electronics">3. Electronics dept.</option>
+              <option value="finance">4. Finance</option>
+              <option value="business">5. Business</option>
+              <option value="entrepreneurship">6. Entrepreneurship</option>
+              <option value="research">7. Research</option>
+              <option value="quantum">8. Quantum science</option>
+              <option value="trading">9. Trading</option>
+              <option value="spiritualism">10. Spiritualism</option>
+            </select>
+            <div class="quick-pills" id="streamQuickPills"></div>
+          </div>
+
+          <!-- 3. CANDIDATE NAME -->
+          <div class="form-group">
+            <label for="userName">3. Your Name:</label>
+            <input type="text" id="userName" class="form-control" value="Alex" placeholder="Enter your full name" oninput="updateReport()" />
+          </div>
+
+          <!-- 4. PRIMARY DEMAND -->
+          <div class="form-group">
+            <label for="primaryDemand">4. Primary Career Demand:</label>
+            <select id="primaryDemand" class="form-control" onchange="updateReport()">
+              <option value="wealth">High Salary, Wealth & Fast Financial ROI</option>
+              <option value="freedom">Remote Work Freedom & Flexible Lifestyle</option>
+              <option value="mastery">Deep Technical / Intellectual Mastery</option>
+              <option value="impact">Societal Impact, Leadership & Inner Fulfillment</option>
+            </select>
+          </div>
+
+          <!-- 5. CURRENT SKILL LEVEL -->
+          <div class="form-group">
+            <label for="skillLevel">5. Current Skill Level in This Stream:</label>
+            <select id="skillLevel" class="form-control" onchange="updateReport()">
+              <option value="beginner">Beginner (Starting from zero)</option>
+              <option value="intermediate">Intermediate (Know the basics)</option>
+              <option value="advanced">Advanced (Want top 1% mastery)</option>
+            </select>
+          </div>
+
+          <!-- 6. WEEKLY STUDY HOURS + CUSTOM GOAL -->
+          <div class="form-group">
+            <label for="weeklyHours">6. Weekly Hours Available: <span id="hoursLabel" style="color:var(--primary);">15 hrs/week</span></label>
+            <input type="range" id="weeklyHours" min="5" max="45" value="15" style="width:100%; accent-color:var(--primary); margin-top:6px;" oninput="onHoursChange(this.value)" />
+            <input type="text" id="customGoal" class="form-control" style="margin-top:8px;" placeholder="Optional specific goal (e.g., Crack top role in 6 months)" oninput="updateReport()" />
+          </div>
+
+        </div>
+
+        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <span style="font-size:0.85rem; color:var(--muted);">Tip: Change any option above and see your personalized report & quiz update immediately below.</span>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-primary">Generate My Career Report & Quiz</button>
+            <button type="button" onclick="saveReportAsPDF()" class="btn btn-success">Download Complete PDF</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: COMPLETE PERSONALIZED REPORT, PREDICTION & EXPLAINED ROADMAP -->
+    <section id="report-section" class="card">
+      <div class="report-banner">
+        <div>
+          <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#a5b4fc; font-weight:800;">Official Career Mentorship Report & Blueprint</span>
+          <h2 id="reportMainTitle" style="font-size:1.6rem; font-weight:800; margin-top:4px;">Alex's Career Report</h2>
+          <p id="reportSubTitle" style="font-size:0.9rem; color:#cbd5e1; margin-top:2px;"></p>
+        </div>
+        <div class="no-print" style="display:flex; gap:10px;">
+          <button type="button" onclick="saveReportAsPDF()" class="btn btn-success">Save / Print PDF Report</button>
+        </div>
+      </div>
+
+      <!-- Candidate Summary Metadata -->
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Selected Age Bracket</div>
+          <div class="meta-val" id="metaAge"></div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Selected Career Stream</div>
+          <div class="meta-val" id="metaStream"></div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Primary Demand</div>
+          <div class="meta-val" id="metaDemand"></div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Estimated Completion</div>
+          <div class="meta-val" id="metaDuration" style="color:var(--emerald);"></div>
+        </div>
+      </div>
+
+      <!-- 5-to-10 Year Career Prediction Box -->
+      <div class="prediction-card">
+        <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#a5b4fc; font-weight:800;">2026 – 2035 Career Prediction & Market Forecast</span>
+        <h3 id="predTitle"></h3>
+        <p id="predDescription"></p>
+        <div class="pred-metrics">
+          <div class="pred-metric-item">
+            <span>Predicted Target Role</span>
+            <strong id="predRole"></strong>
+          </div>
+          <div class="pred-metric-item">
+            <span>Expected Wealth / Value Curve</span>
+            <strong id="predWealth"></strong>
+          </div>
+          <div class="pred-metric-item">
+            <span>Future Resilience Score</span>
+            <strong id="predResilience"></strong>
+          </div>
+          <div class="pred-metric-item">
+            <span>Age-Specific Unfair Advantage</span>
+            <strong id="predAdvantage"></strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Explanation of Why This Roadmap Works -->
+      <div class="explain-box">
+        <h4>Why This Roadmap Works For Your Age Bracket & Choices (Explained)</h4>
+        <p id="explainAgeText"></p>
+        <p id="explainStreamText"></p>
+        <p id="explainDemandText" style="margin-bottom:0;"></p>
+      </div>
+
+      <!-- 4-Phase Step-by-Step Roadmap -->
+      <h3 style="font-size:1.25rem; font-weight:800; color:var(--secondary); margin-bottom:14px;">
+        Your 4-Phase Step-by-Step Execution Roadmap
+      </h3>
+      <div id="phasesContainer" class="phase-list"></div>
+    </section>
+
+    <!-- STEP 3: INTERACTIVE PERFORMANCE & READINESS QUIZ -->
+    <section id="quiz-section" class="card no-print">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:14px;">
+        <div>
+          <span class="section-step">Step 3 • Performance Check</span>
+          <h2 class="section-title" style="margin-bottom:2px;">Stream Readiness & Performance Quiz</h2>
+          <p id="quizSubHeader" style="font-size:0.9rem; color:var(--muted);"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span id="quizScoreBadge" style="background:#f1f5f9; padding:8px 14px; border-radius:8px; font-weight:800; font-size:0.9rem;">Score: Not Graded</span>
+          <button type="button" onclick="resetQuiz()" class="btn btn-outline" style="padding:8px 14px;">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizQuestionsList"></div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+        <button type="button" onclick="gradeQuiz()" class="btn btn-primary">Check My Quiz Performance</button>
+      </div>
+
+      <div id="quizFeedbackBanner" class="score-banner"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. FIVE AGE BRACKETS DATABASE
+    // =========================================================================
+    const AGE_BRACKETS = {
+      "15_17": {
+        id: "15_17",
+        optionTitle: "1. 15 - 17 years",
+        stage: "Early Foundation & High-School Prodigy Stage",
+        paceFactor: 0.9,
+        rolePrefix: "Junior Innovator / Young Fellow in",
+        wealthCurve: "Scholarships, Olympiad Prizes & Early Internships -> Top 1% Launchpad",
+        advantage: "5-to-7 Year Compounding Head Start Before College Graduation",
+        explanation: "At 15–17 years old, your biggest advantage is freedom to experiment before adult financial pressure begins. Instead of rote memorization, this roadmap builds visible mini-projects and foundational intuition that put you years ahead of peers."
+      },
+      "18_25": {
+        id: "18_25",
+        optionTitle: "2. 18 - 25 years",
+        stage: "College, Freshers & High-Velocity Launchpad",
+        paceFactor: 1.0,
+        rolePrefix: "High-Growth Specialist / Founding Associate in",
+        wealthCurve: "Top-Tier Entry Package -> Rapid 24-Month Promotion & Equity Growth",
+        advantage: "High Energy + Rapid Skill Absorption + Public Proof-of-Work",
+        explanation: "At 18–25 years old, employers and clients care about verified Proof-of-Work far more than paper degrees. Every phase in your roadmap ends with a public project or auditable deliverable that lets you bypass crowded fresher job portals."
+      },
+      "26_40": {
+        id: "26_40",
+        optionTitle: "3. 26 - 40 years",
+        stage: "Working Professionals, Accelerators & Pivoters",
+        paceFactor: 0.95,
+        roleFactor: "Senior Lead / Principal Architect / Manager in",
+        rolePrefix: "Senior Lead / Principal / Director in",
+        wealthCurve: "2x–3x Compensation Leap + Performance Bonuses / Profit Share",
+        advantage: "Workplace Maturity + Cross-Functional Execution + Domain Context",
+        explanation: "At 26–40 years old, your time is scarce and high-value. Rather than starting over like a teenager, this roadmap fuses your existing professional experience with high-leverage technical or strategic skills so you step directly into Senior or Lead roles."
+      },
+      "41_50": {
+        id: "41_50",
+        optionTitle: "4. 41 - 50 years",
+        stage: "Executive Mastery, Strategic Reinvention & High-Margin Consulting",
+        paceFactor: 0.85,
+        rolePrefix: "VP / Managing Partner / Fractional Executive in",
+        wealthCurve: "High-Margin Retainers, Executive Equity & Multi-Stream Portfolio",
+        advantage: "20+ Years of Pattern Recognition, Crisis Judgment & Industry Network",
+        explanation: "At 41–50 years old, you win through strategic judgment, leadership, and decision architecture—not low-level grunt work. Your roadmap positions you to lead teams, allocate capital, or run a high-margin independent advisory practice."
+      },
+      "50_plus": {
+        id: "50_plus",
+        optionTitle: "5. 50 above",
+        stage: "Encore Mastery, Board Advisory & Legacy Impact",
+        paceFactor: 0.8,
+        rolePrefix: "Distinguished Advisor / Master Mentor / Board Fellow in",
+        wealthCurve: "Autonomous Retainers, Investment Returns & Intellectual Royalties",
+        advantage: "Deep Life Wisdom + Emotional Sovereignty + High-Trust Authority",
+        explanation: "At 50 and above, your priority is autonomy, intellectual fulfillment, and lasting legacy. This roadmap packages your decades of lived wisdom with modern tools so you can advise organizations, trade/invest independently, or mentor the next generation."
+      }
+    };
+
+    // =========================================================================
+    // 2. TEN STREAMS DATABASE
+    // =========================================================================
+    const STREAMS = {
+      ai_ml: {
+        id: "ai_ml",
+        optionTitle: "1. AI ML tech",
+        resilience: "98 / 100 (Core Engine of the Global Economy)",
+        predHeadline: "Prediction: From Basic Coding to Autonomous AI Agents & Applied ML Systems",
+        predBody: "Over the next 5–10 years, basic programming is automated, while demand for engineers who can architect Retrieval-Augmented Generation (RAG), fine-tune specialized models, and deploy autonomous multi-agent workflows into real businesses will skyrocket.",
+        streamWhy: "This roadmap moves you from Python and linear algebra fundamentals directly into deep learning, LLM fine-tuning, and production AI agents.",
+        phases: [
+          {
+            title: "Phase 1: Python, Data Structures & Mathematical ML Foundations",
+            weeks: 6,
+            what: "Master Python, NumPy, Pandas, Linear Algebra, Probability, and classical ML algorithms (Regression, Random Forests, XGBoost).",
+            why: "Understanding how models learn from matrices and probability prevents you from treating AI as a black box.",
+            deliverable: "Build and deploy 2 predictive machine learning models on real-world datasets with full accuracy benchmarks."
+          },
+          {
+            title: "Phase 2: Deep Learning, Neural Networks & Transformer Architecture",
+            weeks: 8,
+            what: "Learn PyTorch, neural network backpropagation, attention mechanisms, vector embeddings, and HuggingFace model pipelines.",
+            why: "Transformers are the backbone of modern NLP, computer vision, and generative AI.",
+            deliverable: "Fine-tune an open-weight LLM (using LoRA/QLoRA) on a custom domain dataset."
+          },
+          {
+            title: "Phase 3: Production RAG, Autonomous AI Agents & MLOps",
+            weeks: 8,
+            what: "Build Retrieval-Augmented Generation (RAG) with vector databases, tool-calling AI agents, evaluation guardrails, and Docker/FastAPI deployment.",
+            why: "Enterprises pay a premium for AI systems that connect securely to company data without hallucinating.",
+            deliverable: "Launch a full-stack AI Agent / RAG web application with source citations and latency tracking."
+          },
+          {
+            title: "Phase 4: Capstone Architecture & Market Positioning",
+            weeks: 6,
+            what: "Publish system design documentation, contribute to open-source AI tools, and showcase a live industry-specific AI solution.",
+            why: "Demonstrated production deployments immediately place you in the top 2% of AI candidates and founders.",
+            deliverable: "Complete a verified AI Engineering Portfolio + 3-minute live architecture walkthrough."
+          }
+        ],
+        quiz: [
+          {
+            q: "Why do enterprises use Retrieval-Augmented Generation (RAG) with Large Language Models?",
+            options: [
+              "To ground AI responses in live, private company documents with citations without expensive retraining",
+              "To make the computer run without RAM",
+              "To delete all company databases",
+              "Because LLMs cannot read English text"
+            ],
+            correct: 0,
+            exp: "RAG retrieves relevant facts at query time, cutting hallucinations and keeping knowledge current."
+          },
+          {
+            q: "What is 'Overfitting' in a Machine Learning model?",
+            options: [
+              "When a model memorizes training data noise and achieves high training accuracy but fails on unseen test data",
+              "When a model is too fast",
+              "When the dataset has too few columns",
+              "When the GPU fan spins loudly"
+            ],
+            correct: 0,
+            exp: "Overfit models fail to generalize; regularization and cross-validation prevent it."
+          },
+          {
+            q: "Which mechanism allows Transformer models to weigh the importance of different words in a sentence regardless of distance?",
+            options: ["Self-Attention Mechanism", "Bubble Sort", "SQL Indexing", "CSS Flexbox"],
+            correct: 0,
+            exp: "Self-attention computes contextual relevance scores between all pairs of tokens."
+          },
+          {
+            q: "What does LoRA (Low-Rank Adaptation) enable during LLM fine-tuning?",
+            options: [
+              "It trains small adapter matrices while freezing base weights, slashing GPU memory needs by over 70%",
+              "It turns Python code into C++",
+              "It removes the need for training data",
+              "It doubles electricity consumption"
+            ],
+            correct: 0,
+            exp: "LoRA makes fine-tuning large models affordable on consumer or single-cloud GPUs."
+          }
+        ]
+      },
+
+      data_analyst: {
+        id: "data_analyst",
+        optionTitle: "2. Data analyst",
+        resilience: "91 / 100 (High Demand for Revenue & Decision Scientists)",
+        predHeadline: "Prediction: From Static Report Builder to AI-Augmented Revenue & Decision Scientist",
+        predBody: "Basic chart-making is being automated, but organizations are starving for analytical thinkers who combine advanced SQL, Python automation, A/B experimentation, and business storytelling to uncover profitable growth levers.",
+        streamWhy: "This roadmap trains you to extract messy data via SQL/Python, validate hypotheses statistically, and build executive BI dashboards tied to revenue.",
+        phases: [
+          {
+            title: "Phase 1: Advanced SQL & Spreadsheet Financial/Cohort Modeling",
+            weeks: 6,
+            what: "Master SQL Joins, CTEs, Window Functions (RANK, LAG, LEAD), query optimization, and dynamic spreadsheet modeling.",
+            why: "SQL is the universal language of data warehouses; 80% of technical interviews test complex SQL problem-solving.",
+            deliverable: "Publish a 20-query SQL business diagnostic analyzing customer churn, LTV, and cohort retention."
+          },
+          {
+            title: "Phase 2: Python Data Automation & Applied Statistics",
+            weeks: 6,
+            what: "Master Pandas, NumPy, data cleaning pipelines, probability distributions, hypothesis testing, and correlation vs causation.",
+            why: "Python lets you automate repetitive reporting and analyze millions of rows that crash spreadsheets.",
+            deliverable: "Build an automated Python script that cleans messy raw data and outputs an executive summary report."
+          },
+          {
+            title: "Phase 3: Executive BI Dashboards (Power BI / Tableau)",
+            weeks: 6,
+            what: "Learn data modeling (Star Schema), DAX formulas, interactive drill-downs, and visual hierarchy for CEO/VP dashboards.",
+            why: "Executives need 5-second clarity on KPIs to make million-dollar budget decisions.",
+            deliverable: "Create 2 interactive Power BI or Tableau dashboards tracking revenue, margin, and funnel conversion."
+          },
+          {
+            title: "Phase 4: Product Analytics, A/B Testing & Root-Cause Case Studies",
+            weeks: 6,
+            what: "Master funnel drop-off diagnostics, A/B test sample-size & p-value math, and structured Root Cause Analysis (RCA) memos.",
+            why: "Telling leadership WHY a metric dropped and HOW to fix it makes you indispensable.",
+            deliverable: "Publish 3 end-to-end Business Analytics Case Studies with quantified revenue recommendations."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which SQL feature lets you calculate a running total or 7-day moving average without collapsing rows?",
+            options: ["Window Functions (OVER / PARTITION BY)", "DROP DATABASE", "WHERE Clause", "INNER JOIN"],
+            correct: 0,
+            exp: "Window functions calculate aggregates across related rows while keeping individual row details intact."
+          },
+          {
+            q: "Why is the Median often preferred over the Mean when reporting household income or home prices?",
+            options: [
+              "The Median is not skewed by extreme billionaire outliers",
+              "The Mean is impossible to calculate on computers",
+              "Median is always equal to zero",
+              "Mean only works on text columns"
+            ],
+            correct: 0,
+            exp: "Extreme outliers pull the Mean upward, whereas the Median reflects the true middle value."
+          },
+          {
+            q: "In an A/B product experiment, what does a p-value of 0.02 mean (at a 95% confidence threshold)?",
+            options: [
+              "There is strong statistical evidence that the variant caused a real change rather than random noise",
+              "The conversion rate is 2%",
+              "The experiment failed and must be discarded",
+              "Only 2 people visited the website"
+            ],
+            correct: 0,
+            exp: "A p-value < 0.05 indicates the observed difference is statistically significant."
+          },
+          {
+            q: "What is the primary goal of a Root Cause Analysis (RCA) when app checkout conversions suddenly drop by 15%?",
+            options: [
+              "Segmenting the funnel by device, version, payment method, and geography to isolate the exact technical or UX bottleneck",
+              "Immediately firing the sales team",
+              "Changing the company logo",
+              "Hiding the chart from management"
+            ],
+            correct: 0,
+            exp: "Systematic segmentation isolates whether the drop is a localized bug or a broad user-behavior shift."
+          }
+        ]
+      },
+
+      electronics: {
+        id: "electronics",
+        optionTitle: "3. Electronics dept.",
+        resilience: "96 / 100 (Semiconductor, VLSI, EV & Edge-Hardware Boom)",
+        predHeadline: "Prediction: Massive Global Shortage in VLSI Chip Design, Embedded Systems & Robotics Hardware",
+        predBody: "Every AI data center, electric vehicle, satellite, and robot runs on physical silicon and embedded electronics. Over the next decade, sovereign semiconductor fabs, RISC-V chips, and Edge-AI hardware will offer extraordinary career security and compensation.",
+        streamWhy: "This roadmap takes you from core analog/digital circuit physics to multi-layer PCB design, RTOS firmware, and Verilog/FPGA chip design.",
+        phases: [
+          {
+            title: "Phase 1: Analog/Digital Circuits & Bare-Metal Microcontroller Programming",
+            weeks: 7,
+            what: "Master MOSFETs, Op-Amps, logic gates, oscilloscope debugging, and bare-metal Embedded C on STM32/ESP32 (I2C, SPI, UART, timers).",
+            why: "Writing register-level C code while understanding hardware electrical signals is the foundation of all electronics.",
+            deliverable: "Build a working STM32/ESP32 sensor-control system written in bare-metal C without bloated libraries."
+          },
+          {
+            title: "Phase 2: Multi-Layer PCB Layout & Real-Time Operating Systems (RTOS)",
+            weeks: 8,
+            what: "Master KiCad or Altium Designer for 4-layer PCB layout, power integrity, EMI grounding, and FreeRTOS multitasking firmware.",
+            why: "Commercial hardware products require custom manufacturable PCBs running deterministic real-time schedules.",
+            deliverable: "Design a 4-layer custom microcontroller PCB with Gerber manufacturing files and BOM."
+          },
+          {
+            title: "Phase 3: VLSI Digital Design (Verilog / SystemVerilog) & FPGAs",
+            weeks: 8,
+            what: "Learn RTL hardware description in Verilog/SystemVerilog, FPGA synthesis, Static Timing Analysis (STA), and RISC-V architecture.",
+            why: "Top semiconductor firms (NVIDIA, Qualcomm, AMD, TI, Intel) hire heavily for RTL design and verification.",
+            deliverable: "Design, simulate, and synthesize a custom RISC-V processor or hardware accelerator on an FPGA."
+          },
+          {
+            title: "Phase 4: Edge-AI Hardware Acceleration & Industry Tape-Out Portfolio",
+            weeks: 6,
+            what: "Deploy quantized neural models onto microcontrollers/FPGAs (TinyML) and document Power, Performance, and Area (PPA) metrics.",
+            why: "Engineers who bridge silicon hardware with Edge-AI models command top-tier global salaries.",
+            deliverable: "Publish a complete Hardware Engineering Dossier (PCB Schematics + Verilog GitHub + Working Hardware Demo)."
+          }
+        ],
+        quiz: [
+          {
+            q: "In synchronous digital IC/FPGA design, what happens when Setup Time or Hold Time is violated at a flip-flop?",
+            options: [
+              "Metastability—the flip-flop enters an unpredictable state that can crash the digital logic",
+              "The chip runs twice as fast safely",
+              "The battery charges itself",
+              "Nothing happens"
+            ],
+            correct: 0,
+            exp: "Meeting setup and hold timing constraints (Timing Closure) is essential for reliable synchronous circuits."
+          },
+          {
+            q: "Why does an I2C communication bus require pull-up resistors on SDA and SCL lines?",
+            options: [
+              "Because I2C pins use open-drain drivers that can only pull the line LOW and rely on pull-up resistors to return the line HIGH",
+              "To increase the weight of the circuit board",
+              "To block all data transmission",
+              "To convert DC into AC"
+            ],
+            correct: 0,
+            exp: "Open-drain design prevents short circuits when multiple devices share the same bus lines."
+          },
+          {
+            q: "What makes an FPGA fundamentally different from a standard CPU or microcontroller?",
+            options: [
+              "An FPGA configures physical hardware logic gates to execute operations in true parallel pathways rather than sequential software instructions",
+              "An FPGA cannot process digital signals",
+              "An FPGA is a type of battery",
+              "An FPGA only works underwater"
+            ],
+            correct: 0,
+            exp: "Hardware parallelism gives FPGAs deterministic nanosecond latency for signal processing and AI acceleration."
+          },
+          {
+            q: "In high-speed 4-layer PCB design, why should you keep a continuous, unbroken Ground Plane beneath signal traces?",
+            options: [
+              "To provide a low-inductance return path for high-frequency currents and prevent electromagnetic interference (EMI)",
+              "To use more copper for aesthetic reasons",
+              "To make soldering harder",
+              "To block Wi-Fi in the entire building"
+            ],
+            correct: 0,
+            exp: "Breaking the ground plane forces return currents into wide loops, turning traces into radiating antennas."
+          }
+        ]
+      },
+
+      finance: {
+        id: "finance",
+        optionTitle: "4. Finance",
+        resilience: "92 / 100 (High Leverage in Valuation, M&A & Capital Allocation)",
+        predHeadline: "Prediction: Automated Bookkeeping vs. High-Compensation Strategic Capital Allocators",
+        predBody: "Over the next decade, routine accounting data entry will be automated, while professionals who master 3-statement financial modeling, intrinsic valuation (DCF/LBO), M&A structuring, and strategic CFO advisory will capture outsized compensation.",
+        streamWhy: "This blueprint trains you in institutional financial modeling, valuation, and deal structuring—the core toolkit of Investment Banking, Private Equity, and CFOs.",
+        phases: [
+          {
+            title: "Phase 1: Accounting Mastery & Dynamic 3-Statement Modeling",
+            weeks: 6,
+            what: "Master how the Income Statement, Balance Sheet, and Cash Flow Statement link together; build dynamic models from real annual reports (10-K).",
+            why: "Every valuation and credit analysis rests on clean, balanced 3-statement financial mechanics.",
+            deliverable: "Build an error-free, dynamic 3-statement financial model of a listed company with scenario switches."
+          },
+          {
+            title: "Phase 2: Intrinsic Valuation (DCF) & Relative Multiple Benchmarking",
+            weeks: 7,
+            what: "Master Free Cash Flow (FCFF/FCFE), WACC, Terminal Value, EV/EBITDA and P/E trading comps, and sensitivity matrices.",
+            why: "Knowing what an asset is truly worth—independent of market hype—is the cornerstone of finance.",
+            deliverable: "Write a 15-page institutional Equity Research & DCF Valuation Report on a public corporation."
+          },
+          {
+            title: "Phase 3: M&A Deal Structuring, LBO Modeling & Private Markets",
+            weeks: 7,
+            what: "Learn Merger accretion/dilution math, Leveraged Buyout (LBO) debt schedules, cash sweeps, IRR drivers, and credit covenants.",
+            why: "Private Equity, Venture Capital, and Corporate Development roles test your ability to structure high-IRR deals.",
+            deliverable: "Construct a full LBO & M&A Buyout Model with debt tranches and exit multiple sensitivity."
+          },
+          {
+            title: "Phase 4: Quantitative Risk, CFA/CA Alignment & Investment Committee Pitch",
+            weeks: 6,
+            what: "Integrate portfolio risk metrics, align with CFA/FRM/CA credentials, and defend a live buy/sell investment thesis.",
+            why: "Capital allocators are hired and promoted based on the rigor and clarity of their investment memos.",
+            deliverable: "Complete an Investment Committee Pitch Deck + Auditable Excel Valuation Suite."
+          }
+        ],
+        quiz: [
+          {
+            q: "If Depreciation increases by $100 and the tax rate is 30%, what is the net impact on Cash Flow from Operations?",
+            options: [
+              "Cash Flow from Operations increases by +$30 (because Depreciation is non-cash and saves $30 in taxes)",
+              "Cash drops by $100",
+              "Net Income increases by $100",
+              "Zero impact on cash"
+            ],
+            correct: 0,
+            exp: "Depreciation shields $100 from taxation, reducing cash taxes paid by $30."
+          },
+          {
+            q: "Why is Enterprise Value (EV) used instead of Market Cap in the EV/EBITDA valuation multiple?",
+            options: [
+              "Because EBITDA is pre-debt interest (available to both debt and equity holders), so the numerator must include both debt and equity (EV)",
+              "Because Market Cap is impossible to calculate",
+              "Because EV ignores all debt",
+              "Because EBITDA already subtracts interest and taxes"
+            ],
+            correct: 0,
+            exp: "Matching capital structure in numerator and denominator prevents distortion from different debt levels."
+          },
+          {
+            q: "All else equal, if a company's WACC (discount rate) rises from 8% to 12%, what happens to its DCF valuation?",
+            options: [
+              "The present value of future cash flows decreases, lowering the valuation",
+              "The valuation doubles",
+              "Nothing changes",
+              "Future cash flows become infinite"
+            ],
+            correct: 0,
+            exp: "A higher discount rate penalizes future cash flows more heavily, reducing present value."
+          },
+          {
+            q: "What are the three primary return drivers in a Leveraged Buyout (LBO)?",
+            options: [
+              "EBITDA growth, Debt paydown (de-leveraging), and Valuation Multiple expansion",
+              "Increasing corporate debt forever without paying it back",
+              "Issuing meme coins",
+              "Cutting product quality to zero"
+            ],
+            correct: 0,
+            exp: "Operational growth, paying down acquisition debt with cash flow, and exiting at a healthy multiple drive PE returns."
+          }
+        ]
+      },
+
+      business: {
+        id: "business",
+        optionTitle: "5. Business",
+        resilience: "93 / 100 (P&L Leadership, Strategy & Growth Execution)",
+        predHeadline: "Prediction: The Rise of the AI-Enabled P&L Operator & Growth Strategist",
+        predBody: "Over the next 5–10 years, passive middle-management roles will shrink while full-stack Business Operators—who understand unit economics, Go-To-Market growth funnels, AI workflow automation, and P&L ownership—will rise rapidly into C-suite and GM roles.",
+        streamWhy: "This roadmap combines McKinsey/BCG-style structured problem solving with hard unit economics, revenue operations, and executive persuasion.",
+        phases: [
+          {
+            title: "Phase 1: Unit Economics, Competitive Moats & MECE Problem Framing",
+            weeks: 6,
+            what: "Master CAC, LTV, Gross/Contribution Margin, Working Capital, MECE issue trees, and Hamilton Helmer's 7 Powers (competitive moats).",
+            why: "Great business leaders diagnose the exact profit or retention bottleneck in minutes using structured math.",
+            deliverable: "Publish a comprehensive Strategy & Unit Economics Teardown of 3 competing businesses."
+          },
+          {
+            title: "Phase 2: Go-To-Market (GTM) Architecture, Pricing & Revenue Funnels",
+            weeks: 6,
+            what: "Learn B2B/B2C acquisition channels, value-based pricing, conversion rate optimization, and customer retention flywheels.",
+            why: "Revenue growth solves almost every corporate challenge; operators who drive top-line growth are irreplaceable.",
+            deliverable: "Design a complete Go-To-Market & Pricing expansion playbook for a target business."
+          },
+          {
+            title: "Phase 3: Operations, Supply Chain & AI Process Automation",
+            weeks: 6,
+            what: "Map end-to-end operational workflows, eliminate bottlenecks with AI/automation tools, and implement OKR execution systems.",
+            why: "Expanding operating margins by automating manual busywork creates immediate bottom-line enterprise value.",
+            deliverable: "Build an automated business operations workflow and quantify its annual cost/hours saved."
+          },
+          {
+            title: "Phase 4: Executive Persuasion (Pyramid Principle) & Negotiation Mastery",
+            weeks: 6,
+            what: "Master answer-first boardroom communication (Minto Pyramid), high-stakes contract negotiation, and P&L turnaround leadership.",
+            why: "Senior roles are won by how effectively you align stakeholders, negotiate deals, and allocate capital.",
+            deliverable: "Create a 10-page CEO 90-Day Turnaround Plan & Board Presentation."
+          }
+        ],
+        quiz: [
+          {
+            q: "If it costs $400 to acquire a customer (CAC) and that customer generates $2,000 in lifetime gross profit (LTV), what is the LTV:CAC ratio?",
+            options: ["5:1", "1:5", "20:1", "0.2:1"],
+            correct: 0,
+            exp: "$2,000 divided by $400 equals a healthy 5:1 LTV:CAC ratio (3:1 or higher is the standard benchmark)."
+          },
+          {
+            q: "What does the 'MECE' framework stand for in strategic problem solving?",
+            options: [
+              "Mutually Exclusive, Collectively Exhaustive (categories do not overlap and leave no gaps)",
+              "Maximum Effort, Constant Expansion",
+              "Marketing Every Customer Equally",
+              "Monthly Expense Calculation Engine"
+            ],
+            correct: 0,
+            exp: "MECE structuring ensures clean, logical diagnosis without double-counting or missing root causes."
+          },
+          {
+            q: "When presenting a strategic recommendation to a CEO or Board, what is the 'Answer-First' (Pyramid Principle) approach?",
+            options: [
+              "State your core conclusion and quantified recommendation in sentence one, then back it up with 3 structured supporting arguments",
+              "Spend 30 minutes showing raw data before revealing what you recommend",
+              "Use complex jargon without numbers",
+              "Ask the CEO to guess the conclusion"
+            ],
+            correct: 0,
+            exp: "Executives want the governing conclusion upfront so they can evaluate the supporting evidence in context."
+          },
+          {
+            q: "Which of the following is the strongest long-term competitive moat for a business?",
+            options: [
+              "Network Effects & High Switching Costs (where the product becomes more valuable as more users join and painful to leave)",
+              "Running a temporary 10% discount coupon",
+              "Having a colorful website font",
+              "Keeping office hours secret"
+            ],
+            correct: 0,
+            exp: "Structural moats like network effects and switching costs protect profit margins from copycats."
+          }
+        ]
+      },
+
+      entrepreneurship: {
+        id: "entrepreneurship",
+        optionTitle: "6. Entrepreneurship",
+        resilience: "99 / 100 (Creators of New Markets, Jobs & Asymmetric Wealth)",
+        predHeadline: "Prediction: The Golden Age of AI-Leveraged Lean Founders & Profitable Micro-Empires",
+        predBody: "With AI and modern cloud/no-code infrastructure, a lean 1-to-5 person company can now build, distribute, and support products that previously required 100 employees. Founders who validate painful customer problems and master distribution will build extraordinary equity.",
+        streamWhy: "Instead of wasting months building in secret, this roadmap forces real customer pain discovery and pre-sales in Phase 1 before scaling your MVP and distribution engine.",
+        phases: [
+          {
+            title: "Phase 1: Problem Discovery, Niche Selection & Pre-Sale Validation",
+            weeks: 5,
+            what: "Conduct 25 'Mom Test' interviews with target buyers, quantify the financial pain of their bottleneck, and secure pre-orders or paid pilots.",
+            why: "The #1 startup killer is building something nobody wants to pay for; pre-selling proves demand before code.",
+            deliverable: "Complete 25 buyer discovery notes and secure 3 paid pilot commitments or signed LOIs."
+          },
+          {
+            title: "Phase 2: Rapid MVP Build & White-Glove Onboarding",
+            weeks: 6,
+            what: "Ship a focused Minimum Viable Product solving ONE painful workflow 10x better; manually onboard and delight your first 10 customers.",
+            why: "Fast iteration with real paying users is the shortest path to Product-Market Fit.",
+            deliverable: "Launch a live, working MVP and collect 5 verified user testimonials/case studies."
+          },
+          {
+            title: "Phase 3: Repeatable Distribution Engine & Profitable Unit Economics",
+            weeks: 8,
+            what: "Build 2 scalable customer acquisition channels (cold outbound, organic content/SEO, partnerships, or paid ads) and lock in high-margin pricing.",
+            why: "Superior distribution beats superior product every time if nobody knows your product exists.",
+            deliverable: "Establish a repeatable lead-to-close sales funnel generating consistent monthly recurring revenue."
+          },
+          {
+            title: "Phase 4: Automation Systems, Delegation & Capital Scaling",
+            weeks: 6,
+            what: "Document SOPs, automate fulfillment with AI workflows, hire key operators, and choose between profitable bootstrapping or venture scale.",
+            why: "Systems turn a stressful self-employed hustle into a scalable, sellable enterprise asset.",
+            deliverable: "Build a complete Founder Operating System (Live Revenue Dashboard + SOP Playbook + Growth/Pitch Deck)."
+          }
+        ],
+        quiz: [
+          {
+            q: "Why is asking friends 'Do you think my startup idea is good?' a dangerous trap for founders?",
+            options: [
+              "People lie politely to avoid hurting your feelings; only past behavior, time commitment, or real money proves genuine demand",
+              "Friends always steal ideas immediately",
+              "It is illegal to talk about ideas",
+              "Friends know too much about accounting"
+            ],
+            correct: 0,
+            exp: "The Mom Test teaches founders to ask about concrete past pains and budgets, never hypothetical compliments."
+          },
+          {
+            q: "What is the strongest indicator that your startup has found true Product-Market Fit?",
+            options: [
+              "Users keep renewing, refer peers organically, and would be 'very disappointed' if your product shut down tomorrow",
+              "You designed a nice logo",
+              "You registered an LLC",
+              "You got 100 likes on a social media post"
+            ],
+            correct: 0,
+            exp: "High retention and organic pull from customers prove you have solved an urgent problem."
+          },
+          {
+            q: "Why should a new founder focus on a narrow, specific niche first (a 'beachhead market') instead of 'everyone in the world'?",
+            options: [
+              "A specific niche has acute shared pain, word-of-mouth spreads faster, and your messaging resonates 10x stronger",
+              "Because large markets have no money",
+              "So you never have to grow",
+              "Because websites can only hold 10 users"
+            ],
+            correct: 0,
+            exp: "Dominating a small, painful niche gives you cash flow and credibility to expand into adjacent markets later (just like Amazon started only with books)."
+          },
+          {
+            q: "What does it mean for a company to be 'Default Alive'?",
+            options: [
+              "Its current revenue growth and expense trajectory will reach profitability before existing cash runs out",
+              "It relies on winning the lottery to pay rent",
+              "It has zero revenue and 1 month of cash left",
+              "It never pays taxes"
+            ],
+            correct: 0,
+            exp: "Default Alive founders control their own destiny and negotiate from a position of strength."
+          }
+        ]
+      },
+
+      research: {
+        id: "research",
+        optionTitle: "7. Research",
+        resilience: "95 / 100 (Frontier Scientific Discovery & Deep-Tech R&D)",
+        predHeadline: "Prediction: AI-Accelerated R&D Labs, Deep-Tech Commercialization & Global Think Tanks",
+        predBody: "Over the next decade, scientific and industrial research will move at unprecedented speed as AI assists hypothesis generation and simulation. Researchers who combine rigorous experimental methodology, statistical integrity, and grant/patent translation will lead global innovation.",
+        streamWhy: "This blueprint takes you from systematic literature gap discovery to reproducible experimental design, peer-reviewed publication, and R&D grant/patent leadership.",
+        phases: [
+          {
+            title: "Phase 1: Systematic Literature Mapping & High-Impact Problem Selection",
+            weeks: 6,
+            what: "Master citation graph tools, PRISMA literature reviews, LaTeX/Zotero workflows, and formulating falsifiable, high-value hypotheses.",
+            why: "Picking an important, unsolved problem determines 80% of a research project's ultimate citation and real-world impact.",
+            deliverable: "Write a LaTeX-formatted Systematic Literature Review identifying 3 high-value open research gaps."
+          },
+          {
+            title: "Phase 2: Experimental Design, Statistical Power & Reproducible Code",
+            weeks: 8,
+            what: "Design controlled experiments or computational simulations, run statistical power analyses, and build open-source R/Python analysis scripts.",
+            why: "Rigorous methodology and reproducible code prevent false positives and build unshakable scientific credibility.",
+            deliverable: "Execute a complete pilot study or simulation with version-controlled data and statistical validation."
+          },
+          {
+            title: "Phase 3: IMRaD Manuscript Authorship & Peer-Review Publication",
+            weeks: 8,
+            what: "Draft a publication-grade paper (Introduction, Methods, Results, Discussion), design clear data figures, and submit to a Q1 journal or top conference.",
+            why: "Peer-reviewed papers and verified preprints (arXiv/bioRxiv) are the global passport of research authority.",
+            deliverable: "Complete a full Research Manuscript and submit to a peer-reviewed venue or preprint server."
+          },
+          {
+            title: "Phase 4: Grant Proposals, Patents & Deep-Tech Lab Leadership",
+            weeks: 6,
+            what: "Learn how to write funded grant proposals, file provisional patents, and pitch R&D fellowships at top universities or corporate labs.",
+            why: "Securing funding and IP transforms you from a lab worker into an independent Principal Investigator or Chief Scientist.",
+            deliverable: "Produce a complete Research Grant Proposal or Deep-Tech Patent Disclosure Brief."
+          }
+        ],
+        quiz: [
+          {
+            q: "Why must a researcher calculate 'Statistical Power' and sample size BEFORE running an experiment?",
+            options: [
+              "To guarantee the study has enough observations to reliably detect a true effect if one exists",
+              "To make the lab computers run faster",
+              "To avoid writing a conclusion",
+              "To guarantee a p-value of zero"
+            ],
+            correct: 0,
+            exp: "Underpowered experiments waste time and money because they cannot distinguish real effects from noise."
+          },
+          {
+            q: "What makes a scientific hypothesis valid according to Karl Popper's philosophy of science?",
+            options: [
+              "Falsifiability—there must be a conceivable empirical test or observation that could prove the hypothesis wrong",
+              "It must be written in Latin",
+              "Everyone must agree with it before testing",
+              "It can never be tested by anyone"
+            ],
+            correct: 0,
+            exp: "If a claim cannot be tested and potentially falsified by evidence, it is not a scientific hypothesis."
+          },
+          {
+            q: "Why is 'Reproducibility' (sharing clean code, raw data, and exact protocols) so valued in modern research?",
+            options: [
+              "It allows independent scientists to verify the findings and build upon your work with confidence",
+              "It reduces the font size of the PDF",
+              "It hides mistakes from peer reviewers",
+              "It replaces the need for an introduction"
+            ],
+            correct: 0,
+            exp: "Open, reproducible pipelines are the gold standard for high-impact modern journals and R&D labs."
+          },
+          {
+            q: "In a scientific paper (IMRaD format), what is the key difference between the 'Results' section and the 'Discussion' section?",
+            options: [
+              "Results objectively present the data and statistical findings; Discussion interprets what those findings mean, their limitations, and broader impact",
+              "Results are fictional; Discussion is factual",
+              "They are identical copy-pasted sections",
+              "Discussion only contains bibliography links"
+            ],
+            correct: 0,
+            exp: "Keeping objective data presentation (Results) distinct from theoretical interpretation (Discussion) ensures scientific clarity."
+          }
+        ]
+      },
+
+      quantum: {
+        id: "quantum",
+        optionTitle: "8. Quantum science",
+        resilience: "99 / 100 (Deep Frontier Moat & Extreme Global Talent Scarcity)",
+        predHeadline: "Prediction: Fault-Tolerant Quantum Processors, Quantum Cryptography & Molecular Simulation",
+        predBody: "Between 2026 and 2035, Quantum Science will move from noisy prototypes to logical error-corrected qubits, quantum-safe encryption, and breakthrough simulations in battery chemistry, pharmaceuticals, and materials science. Because qualified talent is extremely scarce, specialists command extraordinary global demand.",
+        streamWhy: "This roadmap builds your complex linear algebra and quantum mechanics foundation, then trains you hands-on using IBM Qiskit and PennyLane to program real cloud quantum processors.",
+        phases: [
+          {
+            title: "Phase 1: Complex Linear Algebra, Dirac Bra-Ket Notation & Qubit Physics",
+            weeks: 7,
+            what: "Master complex vector spaces, unitary matrices, eigenvalues, Dirac notation, Bloch sphere geometry, superposition, and entanglement.",
+            why: "Quantum mechanics is written in linear algebra; mastering Bra-Ket notation makes every quantum circuit intuitive.",
+            deliverable: "Code a 1- and 2-qubit quantum state-vector simulator from scratch in Python & NumPy."
+          },
+          {
+            title: "Phase 2: Quantum Circuits, Algorithms & Cloud Quantum SDKs (Qiskit)",
+            weeks: 8,
+            what: "Master single/multi-qubit gates (Hadamard, Pauli, CNOT, Toffoli), Bell states, Grover's Search, Quantum Fourier Transform, and Shor's algorithm.",
+            why: "Writing and executing circuits on IBM Quantum / IonQ cloud hardware bridges theory with real hardware constraints.",
+            deliverable: "Implement Grover's Search and Quantum Teleportation circuits in Qiskit and run them on a quantum processor."
+          },
+          {
+            title: "Phase 3: Hybrid Quantum-Classical Algorithms (VQE, QAOA & Quantum ML)",
+            weeks: 8,
+            what: "Master Variational Quantum Eigensolvers (VQE) for molecular chemistry, QAOA for combinatorial optimization, and PennyLane differentiable quantum circuits.",
+            why: "Pharma, finance, and logistics enterprises are actively hiring for hybrid quantum-classical algorithm design.",
+            deliverable: "Simulate the ground-state energy curve of a molecule (H2 / LiH) using VQE in PennyLane or Qiskit."
+          },
+          {
+            title: "Phase 4: Quantum Error Correction (QEC) & Post-Quantum Cryptography",
+            weeks: 7,
+            what: "Study decoherence noise channels, stabilizer codes, Surface Codes, and NIST Post-Quantum Cryptography (PQC) lattice standards.",
+            why: "Error correction and quantum-safe cybersecurity are the two highest-priority pillars of the quantum industry.",
+            deliverable: "Publish a technical capstone on Quantum Error Mitigation or Post-Quantum Cryptographic implementation."
+          }
+        ],
+        quiz: [
+          {
+            q: "When a qubit in superposition |ψ⟩ = α|0⟩ + β|1⟩ is measured in the standard basis, what is the probability of observing state |1⟩?",
+            options: [
+              "|β|² (the squared magnitude of the complex amplitude β, where |α|² + |β|² = 1)",
+              "Always 50% regardless of α and β",
+              "Zero",
+              "100% every time"
+            ],
+            correct: 0,
+            exp: "Born's rule states that measurement probabilities equal the squared modulus of the state's probability amplitudes."
+          },
+          {
+            q: "Which gate pair is famously used to transform |00⟩ into a maximally entangled Bell state?",
+            options: [
+              "A Hadamard (H) gate on the first qubit followed by a CNOT gate targeting the second qubit",
+              "Two classical NOT gates",
+              "A resistor and a capacitor",
+              "An SQL JOIN statement"
+            ],
+            correct: 0,
+            exp: "H creates superposition (|0⟩+|1⟩)/√2, and CNOT entangles the target qubit to produce (|00⟩+|11⟩)/√2."
+          },
+          {
+            q: "Why can't we simply copy an unknown quantum state |ψ⟩ into three identical copies to fix errors like classical computers do?",
+            options: [
+              "The No-Cloning Theorem proves it is unitary-mathematically impossible to clone an arbitrary unknown quantum state",
+              "Because quantum computers have no memory",
+              "Because copying costs too much electricity",
+              "Because qubits are made of glass"
+            ],
+            correct: 0,
+            exp: "The linearity of quantum mechanics forbids cloning arbitrary unknown states, requiring syndrome-based Quantum Error Correction."
+          },
+          {
+            q: "What type of speedup does Grover's quantum algorithm achieve for searching an unstructured database of N items?",
+            options: [
+              "Quadratic speedup: requiring roughly √N operations instead of classical N operations",
+              "No speedup at all",
+              "It slows the search down",
+              "It deletes the database"
+            ],
+            correct: 0,
+            exp: "Grover's amplitude amplification provides a provable quadratic speedup over classical linear search."
+          }
+        ]
+      },
+
+      trading: {
+        id: "trading",
+        optionTitle: "9. Trading",
+        resilience: "90 / 100 (Pure Quantitative & Psychological Meritocracy)",
+        predHeadline: "Prediction: Institutional Risk Math & Systematic Edges Crush Impulsive Retail Gambling",
+        predBody: "Over 90% of untrained retail traders lose capital because they trade on emotion without a verified statistical edge or position-sizing math. Over the next decade, consistent trading profits will belong to disciplined operators who combine market microstructure, quantitative backtesting, strict 1% risk rules, and emotional control.",
+        streamWhy: "This roadmap treats trading as a serious quantitative probability business—putting risk-of-ruin math, statistical backtesting, and audited execution ahead of reckless leverage.",
+        phases: [
+          {
+            title: "Phase 1: Market Microstructure, Order Flow & Risk-of-Ruin Math",
+            weeks: 6,
+            what: "Master limit order books, bid-ask spreads, liquidity sweeps, slippage, position sizing formulas, and strict maximum daily drawdown rules.",
+            why: "Survival comes first: if you don't master position sizing and risk-of-ruin math, one bad week wipes out a year of gains.",
+            deliverable: "Build an automated Position Sizing & Risk Management Calculator + Written Trading Constitution."
+          },
+          {
+            title: "Phase 2: Market Regimes, Volatility & Derivatives (Options Greeks)",
+            weeks: 7,
+            what: "Learn trend vs mean-reversion regimes, implied vs realized volatility, Options Greeks (Delta, Gamma, Theta, Vega), and macro catalysts.",
+            why: "Matching the right strategy to the current volatility regime creates asymmetric reward-to-risk payoffs.",
+            deliverable: "Write 3 objective, mechanical trading playbooks defining exact entry, invalidation stop-loss, and target rules."
+          },
+          {
+            title: "Phase 3: Quantitative Backtesting & Expectancy Validation",
+            weeks: 7,
+            what: "Backtest your playbooks across 200+ historical trades or 5 years of data (Python/TradingView), measuring Profit Factor, Sharpe Ratio, and Max Drawdown.",
+            why: "Never risk live money on a setup until historical data proves positive mathematical expectancy after fees.",
+            deliverable: "Produce a 200-trade Backtest Tear-Sheet proving a Profit Factor > 1.4 and controlled drawdown."
+          },
+          {
+            title: "Phase 4: Disciplined Live Execution, Journaling & Capital Scaling",
+            weeks: 6,
+            what: "Execute 100 live micro-risk trades with 95%+ rule compliance, log every trade with screenshots/tags, and scale capital systematically.",
+            why: "Bridging the gap between a profitable backtest and real wealth requires mastering your own nervous system under uncertainty.",
+            deliverable: "Complete a verified 100-Trade Audited Execution Journal with full expectancy analytics."
+          }
+        ],
+        quiz: [
+          {
+            q: "A trader wins only 40% of their trades, making $300 on winners (3R) and losing $100 on losers (1R). What is their mathematical expectancy per trade?",
+            options: [
+              "+$60 profit per trade [(0.40 × $300) - (0.60 × $100) = $120 - $60 = +$60]",
+              "-$60 loss per trade because win rate is under 50%",
+              "$0 breakeven",
+              "+$300 per trade"
+            ],
+            correct: 0,
+            exp: "Positive expectancy depends on both win rate AND reward-to-risk ratio; a 40% win rate at 3:1 R:R is highly profitable."
+          },
+          {
+            q: "If you lose 50% of your trading account capital, what percentage gain do you need on the remaining balance just to get back to breakeven?",
+            options: ["+100% gain", "+50% gain", "+25% gain", "+75% gain"],
+            correct: 0,
+            exp: "Dropping from $10,000 to $5,000 requires doubling ($5,000 -> $10,000 = +100%) to recover—which is why professional traders risk only 0.5%–1% per trade."
+          },
+          {
+            q: "In options trading, which Greek measures how much an option's price decays each day as expiration approaches?",
+            options: ["Theta", "Delta", "Vega", "Beta"],
+            correct: 0,
+            exp: "Theta measures time decay, which accelerates as an option approaches its expiration date."
+          },
+          {
+            q: "What is the single best defense against 'Revenge Trading' after taking two consecutive losses?",
+            options: [
+              "A hard, pre-set daily maximum loss limit (circuit breaker) that automatically stops trading for the rest of the day",
+              "Doubling your leverage on the next trade to win it back fast",
+              "Removing your stop-loss order",
+              "Switching to a random asset you have never studied"
+            ],
+            correct: 0,
+            exp: "Daily circuit breakers protect your capital from emotional tilt when your judgment is compromised."
+          }
+        ]
+      },
+
+      spiritualism: {
+        id: "spiritualism",
+        optionTitle: "10. Spiritualism",
+        resilience: "100 / 100 (Timeless Human Need—Soaring Demand in a High-Stress Digital World)",
+        predHeadline: "Prediction: The Booming Global Sanctuary Economy, Conscious Leadership & Contemplative Science",
+        predBody: "As AI accelerates digital stimulation, loneliness, and burnout, millions of people and executives are seeking authentic inner peace, nervous-system mastery, and philosophical clarity. Grounded practitioners who unite classical wisdom (Vedanta, Yoga, Buddhism, Stoicism) with modern neuroscience and ethical integrity will guide the next decade.",
+        streamWhy: "Authentic spiritual mentorship cannot be faked. This blueprint pairs deep daily contemplative practice (Sadhana) and classical texts with somatic neuroscience and ethical facilitation.",
+        phases: [
+          {
+            title: "Phase 1: Unbroken Daily Sadhana & Classical Wisdom Foundations",
+            weeks: 6,
+            what: "Commit to 60 minutes of daily meditation/pranayama; deeply study primary texts (Upanishads, Bhagavad Gita, Yoga Sutras, Dhammapada, Stoic Meditations).",
+            why: "Direct personal embodiment is the foundation; you can only share the depth of stillness you actually live.",
+            deliverable: "Complete a 60-Day Unbroken Practice Journal + Comparative Philosophical Synthesis of 3 classical texts."
+          },
+          {
+            title: "Phase 2: Contemplative Neuroscience, Breath Physiology & Ethical Guardrails",
+            weeks: 7,
+            what: "Study vagus nerve regulation, autonomic nervous system physiology, trauma-informed mindfulness, and strict non-exploitative ethical boundaries.",
+            why: "Bridging ancient contemplative tools with physiological science makes your guidance safe, credible, and transformative for modern minds.",
+            deliverable: "Create a structured 4-Week Mind & Nervous-System Regulation Curriculum."
+          },
+          {
+            title: "Phase 3: Conscious Space-Holding, Inquiry Facilitation & Seva (Service)",
+            weeks: 7,
+            what: "Lead weekly silent meditation circles, stress-reduction workshops, and reflective inquiry sessions with humble peer feedback.",
+            why: "Holding a compassionate, grounded space without ego projection is a delicate art refined through real service.",
+            deliverable: "Facilitate 10 live guided meditation/inquiry sessions and document participant transformations."
+          },
+          {
+            title: "Phase 4: Sustainable Dharma Livelihood (Retreats, Books & Executive Sanctuary)",
+            weeks: 6,
+            what: "Establish a transparent, ethical livelihood through conscious retreats, philosophical authorship, institutional wellness programs, or 1-on-1 mentorship.",
+            why: "Clean, sustainable economics allow you to dedicate your life to serving others with purity and long-term stability.",
+            deliverable: "Launch a signature Retreat/Cohort Program or complete a foundational Book/Audio Sanctuary Series."
+          }
+        ],
+        quiz: [
+          {
+            q: "What is 'Spiritual Bypassing'?",
+            options: [
+              "Using spiritual concepts to avoid facing unresolved emotional pain, practical responsibilities, or honest self-examination",
+              "Meditating quietly in the morning",
+              "Studying classical Sanskrit or Pali texts",
+              "Practicing gratitude daily"
+            ],
+            correct: 0,
+            exp: "True spiritual maturity integrates emotional honesty and grounded accountability rather than hiding behind lofty phrases."
+          },
+          {
+            q: "Why does slow breathing with an extended exhalation (e.g., inhaling 4 seconds, exhaling 8 seconds) rapidly calm anxiety?",
+            options: [
+              "It stimulates the Vagus nerve and activates the parasympathetic ('rest-and-digest') nervous system",
+              "It increases cortisol and panic",
+              "It stops blood circulation",
+              "It has no physiological effect"
+            ],
+            correct: 0,
+            exp: "Long exhalations engage the vagal brake, lowering heart rate and quieting the amygdala."
+          },
+          {
+            q: "In Vedanta, Yoga, and Vipassana traditions, what does cultivating the 'Witness Consciousness' (Sakshi Bhava) mean?",
+            options: [
+              "Observing thoughts, emotions, and sensations arise and pass with calm equanimity without compulsively reacting to them",
+              "Forcing your brain to suppress every feeling by clenching your teeth",
+              "Arguing with everyone around you",
+              "Ignoring physical health completely"
+            ],
+            correct: 0,
+            exp: "Stepping back as the silent witness dissolves automatic reactivity and reveals inner peace."
+          },
+          {
+            q: "Why are humility, financial transparency, and strict ethical boundaries essential for any spiritual mentor or teacher?",
+            options: [
+              "Because students often seek guidance during vulnerable life moments; ethical guardrails prevent ego corruption and protect trust",
+              "Because ethics are only meant for beginners",
+              "To make classes more expensive",
+              "Ethical rules are unnecessary once someone meditates"
+            ],
+            correct: 0,
+            exp: "Living by clear ethical precepts (Yamas/Sila) keeps both teacher and student safe, grounded, and authentic."
+          }
+        ]
+      }
+    };
+
+    const DEMAND_NOTES = {
+      wealth: {
+        title: "High Salary, Wealth & Fast Financial ROI",
+        note: "Your roadmap prioritizes high-compensation skills, quantifiable revenue/cost-saving deliverables, and negotiation leverage so you maximize financial returns."
+      },
+      freedom: {
+        title: "Remote Work Freedom & Flexible Lifestyle",
+        note: "Your roadmap emphasizes digital proof-of-work, asynchronous autonomy, and location-independent career paths so you can work from anywhere."
+      },
+      mastery: {
+        title: "Deep Technical / Intellectual Mastery",
+        note: "Your roadmap emphasizes first-principles depth, frontier problem-solving, and building authoritative expertise that few peers can match."
+      },
+      impact: {
+        title: "Societal Impact, Leadership & Inner Fulfillment",
+        note: "Your roadmap aligns your daily craft with meaningful human transformation, ethical leadership, and lasting legacy."
+      }
+    };
+
+    let selectedQuizAnswers = {};
+
+    // =========================================================================
+    // 3. INITIALIZE QUICK-SELECT PILLS & DEFAULT REPORT
+    // =========================================================================
+    function initPortal() {
+      renderQuickPills();
+      updateReport();
+    }
+
+    function renderQuickPills() {
+      const agePills = document.getElementById("ageQuickPills");
+      const currentAge = document.getElementById("ageBracketSelect").value;
+      agePills.innerHTML = "";
+
+      Object.values(AGE_BRACKETS).forEach(age => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (age.id === currentAge ? " active" : "");
+        btn.textContent = age.optionTitle;
+        btn.onclick = function() {
+          document.getElementById("ageBracketSelect").value = age.id;
+          updateReport();
+        };
+        agePills.appendChild(btn);
+      });
+
+      const streamPills = document.getElementById("streamQuickPills");
+      const currentStream = document.getElementById("streamSelect").value;
+      streamPills.innerHTML = "";
+
+      Object.values(STREAMS).forEach(st => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (st.id === currentStream ? " active" : "");
+        btn.textContent = st.optionTitle;
+        btn.onclick = function() {
+          document.getElementById("streamSelect").value = st.id;
+          updateReport();
+        };
+        streamPills.appendChild(btn);
+      });
+    }
+
+    function onHoursChange(val) {
+      document.getElementById("hoursLabel").textContent = val + " hrs/week";
+      updateReport();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      updateReport();
+      document.getElementById("report-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 4. GENERATE / UPDATE COMPLETE PERSONALIZED REPORT
+    // =========================================================================
+    function updateReport() {
+      const ageKey = document.getElementById("ageBracketSelect").value;
+      const streamKey = document.getElementById("streamSelect").value;
+      const userName = document.getElementById("userName").value.trim() || "Candidate";
+      const demandKey = document.getElementById("primaryDemand").value;
+      const skillLevel = document.getElementById("skillLevel").value;
+      const hours = parseInt(document.getElementById("weeklyHours").value, 10) || 15;
+      const customGoal = document.getElementById("customGoal").value.trim();
+
+      const ageObj = AGE_BRACKETS[ageKey];
+      const streamObj = STREAMS[streamKey];
+      const demandObj = DEMAND_NOTES[demandKey];
+
+      // Refresh active pill highlights
+      renderQuickPills();
+
+      // Calculate timeline multiplier
+      let multiplier = (15 / hours) * ageObj.paceFactor;
+      if (skillLevel === "intermediate") multiplier *= 0.85;
+      if (skillLevel === "advanced") multiplier *= 0.7;
+
+      let totalWeeks = 0;
+      streamObj.phases.forEach(p => {
+        totalWeeks += Math.max(2, Math.round(p.weeks * multiplier));
+      });
+
+      // Populate Report Banner & Meta
+      document.getElementById("reportMainTitle").textContent =
+        userName + "'s Career Blueprint: " + streamObj.optionTitle;
+      document.getElementById("reportSubTitle").textContent =
+        "Age Bracket: " + ageObj.optionTitle + " (" + ageObj.stage + ") • Pace: " + hours + " hrs/week";
+
+      document.getElementById("metaAge").textContent = ageObj.optionTitle;
+      document.getElementById("metaStream").textContent = streamObj.optionTitle;
+      document.getElementById("metaDemand").textContent = demandObj.title;
+      document.getElementById("metaDuration").textContent =
+        "~" + totalWeeks + " Weeks (" + Math.max(1, Math.round(totalWeeks / 4.3)) + " Months)";
+
+      // Populate Prediction Card
+      document.getElementById("predTitle").textContent = streamObj.predHeadline;
+      document.getElementById("predDescription").textContent = streamObj.predBody;
+      document.getElementById("predRole").textContent = ageObj.rolePrefix + " " + streamObj.optionTitle.replace(/^\d+\.\s*/, "");
+      document.getElementById("predWealth").textContent = ageObj.wealthCurve;
+      document.getElementById("predResilience").textContent = streamObj.resilience;
+      document.getElementById("predAdvantage").textContent = ageObj.advantage;
+
+      // Populate Explanation Box
+      document.getElementById("explainAgeText").innerHTML =
+        "<strong>1. Age Bracket Strategy (" + ageObj.optionTitle + "):</strong> " + ageObj.explanation;
+      document.getElementById("explainStreamText").innerHTML =
+        "<strong>2. Stream Architecture (" + streamObj.optionTitle + "):</strong> " + streamObj.streamWhy;
+      document.getElementById("explainDemandText").innerHTML =
+        "<strong>3. Demand Customization (" + demandObj.title + "):</strong> " + demandObj.note +
+        (customGoal ? "<br><strong>Custom Target Goal:</strong> All 4 phases below are aligned to help you achieve: <em>\"" + customGoal + "\"</em>." : "");
+
+      // Populate 4 Phases
+      const phasesContainer = document.getElementById("phasesContainer");
+      phasesContainer.innerHTML = "";
+
+      streamObj.phases.forEach((p, idx) => {
+        const adjWeeks = Math.max(2, Math.round(p.weeks * multiplier));
+        const card = document.createElement("div");
+        card.className = "phase-card";
+        card.innerHTML = `
+          <div class="phase-header">
+            <div>
+              <span class="phase-badge">STEP 0${idx + 1}</span>
+              <strong style="font-size:1.08rem; color:var(--secondary);">${p.title}</strong>
+            </div>
+            <span class="phase-time">Estimated: ~${adjWeeks} Weeks (${adjWeeks * hours} study hrs)</span>
+          </div>
+          <div class="phase-columns">
+            <div class="phase-col">
+              <span class="phase-col-title" style="color:var(--primary);">What To Learn & Execute</span>
+              <p>${p.what}</p>
+            </div>
+            <div class="phase-col">
+              <span class="phase-col-title" style="color:var(--amber);">Why This Step Matters</span>
+              <p>${p.why}</p>
+            </div>
+            <div class="phase-col deliverable">
+              <span class="phase-col-title" style="color:var(--emerald);">Proof-of-Work Deliverable</span>
+              <p><strong>${p.deliverable}</strong></p>
+            </div>
+          </div>
+        `;
+        phasesContainer.appendChild(card);
+      });
+
+      // Reset & Render Quiz for the Chosen Stream
+      selectedQuizAnswers = {};
+      renderQuiz(streamObj, ageObj);
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE QUIZ ENGINE
+    // =========================================================================
+    function renderQuiz(streamObj, ageObj) {
+      document.getElementById("quizSubHeader").textContent =
+        "Diagnostic Quiz for " + streamObj.optionTitle + " (Age Bracket: " + ageObj.optionTitle + ")";
+      const scoreBadge = document.getElementById("quizScoreBadge");
+      scoreBadge.textContent = "Score: Not Graded";
+      scoreBadge.style.background = "#f1f5f9";
+      scoreBadge.style.color = "#1e293b";
+
+      const feedbackBanner = document.getElementById("quizFeedbackBanner");
+      feedbackBanner.style.display = "none";
+
+      const list = document.getElementById("quizQuestionsList");
+      list.innerHTML = "";
+
+      streamObj.quiz.forEach((item, qIdx) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q-card";
+
+        let optsHTML = "";
+        item.options.forEach((optText, oIdx) => {
+          optsHTML += `
+            <label class="quiz-opt-label">
+              <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" onchange="selectQuizOption(${qIdx}, ${oIdx})" style="margin-top:3px; accent-color:var(--primary);" />
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+
+        qDiv.innerHTML = `
+          <div class="quiz-q-title">Q${qIdx + 1}. ${item.q}</div>
+          <div class="quiz-options">${optsHTML}</div>
+          <div id="quiz_exp_${qIdx}" class="quiz-exp"></div>
+        `;
+        list.appendChild(qDiv);
+      });
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      selectedQuizAnswers[qIdx] = oIdx;
+    }
+
+    function gradeQuiz() {
+      const streamKey = document.getElementById("streamSelect").value;
+      const streamObj = STREAMS[streamKey];
+      let correctCount = 0;
+
+      streamObj.quiz.forEach((item, qIdx) => {
+        const userChoice = selectedQuizAnswers[qIdx];
+        const expEl = document.getElementById("quiz_exp_" + qIdx);
+
+        if (userChoice === item.correct) {
+          correctCount++;
+          expEl.className = "quiz-exp exp-correct";
+          expEl.innerHTML = "<strong>✓ Correct!</strong> " + item.exp;
+        } else {
+          expEl.className = "quiz-exp exp-wrong";
+          expEl.innerHTML = "<strong>✗ Needs Review.</strong> Correct Option: <em>\"" + item.options[item.correct] + "\"</em>. " + item.exp;
+        }
+      });
+
+      const total = streamObj.quiz.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const scoreBadge = document.getElementById("quizScoreBadge");
+      const banner = document.getElementById("quizFeedbackBanner");
+
+      scoreBadge.textContent = "Score: " + correctCount + " / " + total + " (" + pct + "%)";
+      banner.style.display = "block";
+
+      if (pct >= 75) {
+        scoreBadge.style.background = "#d1fae5";
+        scoreBadge.style.color = "#065f46";
+        banner.style.background = "#ecfdf5";
+        banner.style.color = "#065f46";
+        banner.style.border = "1px solid #6ee7b7";
+        banner.innerHTML = "🏆 <strong>Excellent Performance (" + pct + "%):</strong> You already have strong decision-making intuition for " + streamObj.optionTitle + ". You can accelerate through Phase 1 and focus heavily on building your Phase 2 & Phase 3 deliverables!";
+      } else if (pct >= 50) {
+        scoreBadge.style.background = "#fef3c7";
+        scoreBadge.style.color = "#92400e";
+        banner.style.background = "#fffbeb";
+        banner.style.color = "#92400e";
+        banner.style.border = "1px solid #fde68a";
+        banner.innerHTML = "📈 <strong>Good Foundation (" + pct + "%):</strong> You understand core concepts well. Follow Phase 1 and Phase 2 step-by-step to sharpen your technical depth.";
+      } else {
+        scoreBadge.style.background = "#ffe4e6";
+        scoreBadge.style.color = "#9f1239";
+        banner.style.background = "#fff1f2";
+        banner.style.color = "#9f1239";
+        banner.style.border = "1px solid #fda4af";
+        banner.innerHTML = "🧭 <strong>Beginner Stage (" + pct + "%):</strong> Read the answer explanations above carefully and start from Step 01 (Phase 1) of your roadmap—consistency will take you to mastery!";
+      }
+    }
+
+    function resetQuiz() {
+      selectedQuizAnswers = {};
+      const ageObj = AGE_BRACKETS[document.getElementById("ageBracketSelect").value];
+      const streamObj = STREAMS[document.getElementById("streamSelect").value];
+      renderQuiz(streamObj, ageObj);
+    }
+
+    // =========================================================================
+    // 6. RELIABLE PDF REPORT EXPORT
+    // =========================================================================
+    function saveReportAsPDF() {
+      window.print();
+    }
+
+    window.onload = initPortal;
+  </script>
+</body>
+</html>
